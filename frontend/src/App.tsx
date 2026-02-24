@@ -1,0 +1,30 @@
+import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
+import { BrowserRouter as Router } from 'react-router-dom';
+import Chat from './components/Chat';
+
+const theme = createTheme({
+  palette: {
+    mode: 'light',
+    primary: {
+      main: '#1976d2',
+    },
+    secondary: {
+      main: '#dc004e',
+    },
+  },
+});
+
+function App() {
+  return (
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <Router>
+        <div style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
+          <Chat />
+        </div>
+      </Router>
+    </ThemeProvider>
+  );
+}
+
+export default App;
